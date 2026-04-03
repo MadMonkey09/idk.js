@@ -1,0 +1,105 @@
+
+(function () {
+    const presets = [
+        { label: "Hi", text: "hi everyone :)" },
+        { label: "LF", text: "Looking for lucky boots[lucky boot] and Lucky socks [lucky socks] GIVING 8 TOKENS FOR EACH have to be in bulk" },
+        { label: "TRADE", text: "looking for TUNG TUNGS [TUNG TUNG TUNG SAHUR] IN BULK(1k+) Not doing bazzar prices ping me if interested" },
+        { label: "EGGS", text: "LOOKING FOR THESE EGGS [SCUBA THE EGG]  [EUGENE THE EGG] [CHIP THE EGG] [DEAD THE EGG] [EVIL FRED THE EGG] [SHANnON THE EGG] [TIM THE ALIEGG] " },
+        { label: "Ping", text: "@everyone looking for trades!" }
+    ];
+
+    // Find the chat input (last input/textarea on the page)
+    function getChatInput() {
+        const inputs = document.querySelectorAll("input, textarea");
+        return inputs[inputs.length - 1] || null;
+    }
+
+    // Remove old bar if it exists
+    const oldBar = document.getElementById("blacket-quickbar");
+    if (oldBar) oldBar.remove();
+
+    // Create the bar container
+    const bar = document.createElement("div");
+    bar.id = "blacket-quickbar";
+    bar.style.cssText = `
+        position: fixed;
+        left: 50%;
+        bottom: 32px;
+        transform: translateX(-50%);
+        background: rgba(18,18,18,0.95);
+        border-radius: 25px;
+        padding: 6px 12px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Nunito', sans-serif;
+        font-size: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+    `;
+
+    // Small label
+    const label = document.createElement("span");
+    label.textContent = "💬 Quick:";
+    label.style.color = "#aaa";
+    label.style.fontWeight = "500";
+    bar.appendChild(label);
+
+    // Button style generator
+    function makeBtn(text) {
+        const btn = document.createElement("button");
+        btn.textContent = text;
+        btn.style.cssText = `
+            border: none;
+            border-radius: 20px;
+            padding: 6px 12px;
+            cursor: pointer;
+            background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        `;
+        
+        btn.onmouseenter = () => {
+            btn.style.background = "linear-gradient(145deg, #555, #444)";
+            btn.style.transform = "translateY(-1px)";
+            btn.style.boxShadow = "0 4px 12px rgba(0,120,255,0.3)";
+        };
+        btn.onmouseleave = () => {
+            btn.style.background = "linear-gradient(145deg, #3a3a3a, #2a2a2a)";
+            btn.style.transform = "none";
+            btn.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
+        };
+        return btn;
+    }
+
+    // Add quick‑message buttons
+    presets.forEach(preset => {
+        const btn = makeBtn(preset.label);
+        btn.addEventListener("click", () => {
+            const input = getChatInput();
+            if (!input) return;
+            input.focus();
+            input.value = preset.text;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        bar.appendChild(btn);
+    });
+
+    // Close button
+    const close = makeBtn("✕");
+    close.style.background = "linear-gradient(145deg, #aa3333, #881111)";
+    close.addEventListener("click", () => {
+        bar.style.opacity = "0";
+        setTimeout(() => bar.remove(), 200);
+    });
+    bar.appendChild(close);
+
+    document.body.appendChild(bar);
+    console.log("🚀 Clean quick‑message bar (ping edition) loaded!");
+})();
